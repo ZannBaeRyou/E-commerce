@@ -579,7 +579,7 @@ function renderHalamanKeranjang() {
   if (keranjang.length === 0) {
     tbody.innerHTML =
       '<tr><td colspan="5" class="text-center py-5 text-secondary">' +
-      'Keranjang belanja masih kosong. <a href="produk.html" style="color: #d4a359;">Lihat Katalog Produk</a>' +
+      'Keranjang belanja masih kosong. <a href="produk.html" style="color: #9a6b32;">Lihat Katalog Produk</a>' +
       "</td></tr>";
     if (btnCheckout) btnCheckout.classList.add("disabled");
   } else {
@@ -601,12 +601,12 @@ function renderHalamanKeranjang() {
           "<td>" + formatRupiah(item.hargaFinal) + "</td>" +
           "<td>" +
             '<div class="input-group input-group-sm" style="width: 115px;">' +
-              '<button class="btn btn-outline-light" type="button" onclick="ubahJumlahItem(' + item.id + ', -1)">-</button>' +
-              '<span class="form-control text-center bg-dark text-white">' + item.jumlah + "</span>" +
-              '<button class="btn btn-outline-light" type="button" onclick="ubahJumlahItem(' + item.id + ', 1)">+</button>' +
+              '<button class="btn btn-outline-dark" type="button" onclick="ubahJumlahItem(' + item.id + ', -1)">-</button>' +
+              '<span class="form-control text-center bg-white text-dark">' + item.jumlah + "</span>" +
+              '<button class="btn btn-outline-dark" type="button" onclick="ubahJumlahItem(' + item.id + ', 1)">+</button>' +
             "</div>" +
           "</td>" +
-          '<td class="fw-bold" style="color: #d4a359;">' + formatRupiah(totalBaris) + "</td>" +
+          '<td class="fw-bold" style="color: #9a6b32;">' + formatRupiah(totalBaris) + "</td>" +
           '<td><button class="btn btn-sm btn-outline-danger" onclick="hapusItemKeranjang(' + item.id + ')">Hapus</button></td>' +
         "</tr>";
     }
@@ -712,14 +712,14 @@ function inisialisasiHalamanCheckout() {
     const metodeLabel = namaMetodePembayaran(dataForm.pembayaran);
 
     const strukHtml =
-      '<div class="p-3 rounded" style="background:#0b0b0e; border:1px dashed #d4a359;">' +
-        '<div class="d-flex justify-content-between mb-2"><span>No. Pesanan:</span><strong style="color:#d4a359;">' + nomorPesanan + "</strong></div>" +
+      '<div class="p-3 rounded" style="background:#f8f8fa; border:1px dashed #9a6b32;">' +
+        '<div class="d-flex justify-content-between mb-2"><span>No. Pesanan:</span><strong style="color:#9a6b32;">' + nomorPesanan + "</strong></div>" +
         '<div class="d-flex justify-content-between mb-2"><span>Tanggal:</span><span>' + tanggalPesanan + "</span></div>" +
         '<div class="d-flex justify-content-between mb-2"><span>Pemesan:</span><span>' + dataForm.nama + "</span></div>" +
         '<div class="d-flex justify-content-between mb-2"><span>Kurir:</span><span>' + dataForm.kurir.toUpperCase() + " (" + formatRupiah(rincian.ongkir) + ")</span></div>" +
         '<div class="d-flex justify-content-between mb-2"><span>Pembayaran:</span><span>' + metodeLabel + "</span></div>" +
         '<hr style="border-color: rgba(148,163,184,0.25);">' +
-        '<div class="d-flex justify-content-between fs-5 fw-bold"><span>Total Bayar:</span><span style="color:#d4a359;">' + formatRupiah(rincian.grandTotal) + "</span></div>" +
+        '<div class="d-flex justify-content-between fs-5 fw-bold"><span>Total Bayar:</span><span style="color:#9a6b32;">' + formatRupiah(rincian.grandTotal) + "</span></div>" +
         '<div class="small text-secondary mt-2">Bonus: +' + rincian.poinDidapat + " Poin NEXUS</div>" +
       "</div>";
 

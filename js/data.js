@@ -1,10 +1,10 @@
 // ==========================================================================
-// data.js - Data Katalog 12 Produk Gaming Gear Asli (Referensi: Noir Gear)
-// 4 Kategori x 3 Produk = 12 Produk
+// data.js - Data Katalog 16 Produk Gaming Gear Asli (Referensi: Noir Gear)
+// 4 Kategori x 4 Produk = 16 Produk (Semua Stok = 25)
 // ==========================================================================
 
 const PRODUK_GAMING = [
-  // Kategori: Mouse (3 produk)
+  // Kategori: Mouse (4 produk)
   {
     id: 1,
     kode: "MS-01",
@@ -12,7 +12,7 @@ const PRODUK_GAMING = [
     kategori: "Mouse",
     harga: 1499000,
     diskon: 10,
-    stok: 12,
+    stok: 25,
     rating: 5,
     unggulan: true,
     gambar: "img/mouse-1.jpg",
@@ -25,7 +25,7 @@ const PRODUK_GAMING = [
     kategori: "Mouse",
     harga: 319000,
     diskon: 0,
-    stok: 3,
+    stok: 25,
     rating: 5,
     unggulan: false,
     gambar: "img/mouse-2.jpg",
@@ -38,14 +38,27 @@ const PRODUK_GAMING = [
     kategori: "Mouse",
     harga: 289000,
     diskon: 15,
-    stok: 0,
+    stok: 25,
     rating: 4,
     unggulan: false,
     gambar: "img/mouse-3.jpg",
     deskripsi: "Mouse gaming simetris ringan dengan sensor PAW3311 dan koneksi tri-mode."
   },
+  {
+    id: 13,
+    kode: "MS-04",
+    nama: "Noir S1 Symmetric + Dock",
+    kategori: "Mouse",
+    harga: 319000,
+    diskon: 5,
+    stok: 25,
+    rating: 5,
+    unggulan: false,
+    gambar: "img/mouse-4.jpg",
+    deskripsi: "Mouse wireless simetris putih bersih dengan PAW3311 dan charging dock RGB."
+  },
 
-  // Kategori: Keyboard (3 produk)
+  // Kategori: Keyboard (4 produk)
   {
     id: 4,
     kode: "KB-01",
@@ -53,7 +66,7 @@ const PRODUK_GAMING = [
     kategori: "Keyboard",
     harga: 1199000,
     diskon: 15,
-    stok: 8,
+    stok: 25,
     rating: 5,
     unggulan: true,
     gambar: "img/keyboard-1.jpg",
@@ -66,7 +79,7 @@ const PRODUK_GAMING = [
     kategori: "Keyboard",
     harga: 1079000,
     diskon: 0,
-    stok: 15,
+    stok: 25,
     rating: 5,
     unggulan: false,
     gambar: "img/keyboard-2.jpg",
@@ -79,14 +92,27 @@ const PRODUK_GAMING = [
     kategori: "Keyboard",
     harga: 899000,
     diskon: 10,
-    stok: 2,
+    stok: 25,
     rating: 5,
     unggulan: false,
     gambar: "img/keyboard-3.jpg",
     deskripsi: "Keyboard wireless 75% gasket mount edisi kolaborasi resmi Dan Da Dan."
   },
+  {
+    id: 14,
+    kode: "KB-04",
+    nama: "Noir Timeless HE Hall Effect",
+    kategori: "Keyboard",
+    harga: 699000,
+    diskon: 0,
+    stok: 25,
+    rating: 5,
+    unggulan: false,
+    gambar: "img/keyboard-4.jpg",
+    deskripsi: "Keyboard 75% magnetic switch Hall Effect dengan fitur Rapid Trigger presisi."
+  },
 
-  // Kategori: Audio (3 produk)
+  // Kategori: Audio (4 produk)
   {
     id: 7,
     kode: "AU-01",
@@ -94,7 +120,7 @@ const PRODUK_GAMING = [
     kategori: "Audio",
     harga: 629000,
     diskon: 10,
-    stok: 10,
+    stok: 25,
     rating: 5,
     unggulan: true,
     gambar: "img/audio-1.jpg",
@@ -107,7 +133,7 @@ const PRODUK_GAMING = [
     kategori: "Audio",
     harga: 199000,
     diskon: 0,
-    stok: 6,
+    stok: 25,
     rating: 4,
     unggulan: false,
     gambar: "img/audio-2.jpg",
@@ -120,14 +146,27 @@ const PRODUK_GAMING = [
     kategori: "Audio",
     harga: 469000,
     diskon: 5,
-    stok: 20,
+    stok: 25,
     rating: 4,
     unggulan: false,
     gambar: "img/audio-3.jpg",
     deskripsi: "Mikrofon kondensor USB dengan suara jernih untuk streaming dan komunikasi tim."
   },
+  {
+    id: 15,
+    kode: "AU-04",
+    nama: "Neo Melo Buds Bluetooth TWS",
+    kategori: "Audio",
+    harga: 159000,
+    diskon: 10,
+    stok: 25,
+    rating: 4,
+    unggulan: false,
+    gambar: "img/audio-4.jpg",
+    deskripsi: "Earphone TWS Bluetooth ringkas dengan latensi rendah untuk gaming mobile & PC."
+  },
 
-  // Kategori: Desk Gear (3 produk)
+  // Kategori: Desk Gear (4 produk)
   {
     id: 10,
     kode: "DG-01",
@@ -135,7 +174,7 @@ const PRODUK_GAMING = [
     kategori: "Desk Gear",
     harga: 549000,
     diskon: 12,
-    stok: 5,
+    stok: 25,
     rating: 5,
     unggulan: true,
     gambar: "img/desk-1.jpg",
@@ -148,7 +187,7 @@ const PRODUK_GAMING = [
     kategori: "Desk Gear",
     harga: 269000,
     diskon: 0,
-    stok: 3,
+    stok: 25,
     rating: 5,
     unggulan: false,
     gambar: "img/desk-2.jpg",
@@ -161,11 +200,24 @@ const PRODUK_GAMING = [
     kategori: "Desk Gear",
     harga: 199000,
     diskon: 15,
-    stok: 4,
+    stok: 25,
     rating: 5,
     unggulan: false,
     gambar: "img/desk-3.jpg",
     deskripsi: "Deskmat ukuran luas dengan jahitan tepi rapi dan alas karet anti-selip."
+  },
+  {
+    id: 16,
+    kode: "DG-04",
+    nama: "Noir Metro Edge Deskmat",
+    kategori: "Desk Gear",
+    harga: 199000,
+    diskon: 0,
+    stok: 25,
+    rating: 5,
+    unggulan: false,
+    gambar: "img/desk-4.jpg",
+    deskripsi: "Deskmat desain minimalis urban dengan permukaan kain halus dan jahitan tepi."
   }
 ];
 
