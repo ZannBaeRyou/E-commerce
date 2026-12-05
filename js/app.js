@@ -51,6 +51,11 @@ function perbaruiBadgeKeranjang() {
   for (let i = 0; i < badgeEls.length; i++) {
     badgeEls[i].textContent = totalItem;
   }
+
+  const cartBtnEls = document.querySelectorAll(".nexus-cart-btn");
+  for (let i = 0; i < cartBtnEls.length; i++) {
+    cartBtnEls[i].setAttribute("aria-label", "Keranjang belanja, " + totalItem + " item");
+  }
 }
 
 // --------------------------------------------------------------------------
@@ -761,22 +766,234 @@ function inisialisasiHalamanKontak() {
   });
 }
 
+// --------------------------------------------------------------------------
+// Interactive Navbar: Active State, Dropdown, Mobile Drawer, Scroll Shadow
+// --------------------------------------------------------------------------
+function setMenuNavAktif() {
+  if (typeof window === "undefined") return;
+  const path = window.location.pathname;
+  const filename = path.substring(path.lastIndexOf("/") + 1).toLowerCase() || "index.html";
+  const params = new URLSearchParams(window.location.search);
+  const kategoriParam = params.get("kategori");
+
+  let activeKey = "";
+  let activeKategori = "";
+
+  if (filename === "" || filename === "index.html") {
+    activeKey = "beranda";
+  } else if (filename === "produk.html") {
+    if (kategoriParam) {
+      activeKey = "kategori";
+      activeKategori = kategoriParam;
+    } else {
+      activeKey = "semua";
+    }
+  } else if (filename === "kontak.html") {
+    activeKey = "kontak";
+  }
+
+  // Active state pada menu desktop
+  const desktopLinks = document.querySelectorAll(".nexus-nav-link[data-nav]");
+  for (let i = 0; i < desktopLinks.length; i++) {
+    if (desktopLinks[i].getAttribute("data-nav") === activeKey) {
+      desktopLinks[i].classList.add("active");
+    } else {
+      desktopLinks[i].classList.remove("active");
+    }
+  }
+
+  // Active state pada item dropdown & mobile kategori
+  const dropdownItems = document.querySelectorAll("[data-kat]");
+  for (let i = 0; i < dropdownItems.length; i++) {
+    const katVal = dropdownItems[i].getAttribute("data-kat");
+    if (activeKategori && katVal.toLowerCase() === activeKategori.toLowerCase()) {
+      dropdownItems[i].classList.add("active");
+    } else {
+      dropdownItems[i].classList.remove("active");
+    }
+  }
+
+  // Active state pada link mobile
+  const mobileLinks = document.querySelectorAll(".nexus-mobile-link[data-nav]");
+  for (let i = 0; i < mobileLinks.length; i++) {
+    if (mobileLinks[i].getAttribute("data-nav") === activeKey && !activeKategori) {
+      mobileLinks[i].classList.add("active");
+    } else {
+      mobileLinks[i].classList.remove("active");
+    }
+  }
+}
+
+function inisialisasiDropdownKategori() {
+  const wrapper = document.getElementById("wrapperDropdownKategori");
+  const toggleBtn = document.getElementById("btnKategoriDropdown");
+  if (!wrapper || !toggleBtn) return;
+
+  function tutupDropdown() {
+    wrapper.classList.remove("is-open");
+    toggleBtn.setAttribute("aria-expanded", "false");
+  }
+
+  function bukaDropdown() {
+    wrapper.classList.add("is-open");
+    toggleBtn.setAttribute("aria-expanded", "true");
+  }
+
+  toggleBtn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    const isOpen = wrapper.classList.contains("is-open");
+    if (isOpen) {
+      tutupDropdown();
+    } else {
+      bukaDropdown();
+    }
+  });
+
+  document.addEventListener("click", function (e) {
+    if (!wrapper.contains(e.target)) {
+      tutupDropdown();
+    }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && wrapper.classList.contains("is-open")) {
+      tutupDropdown();
+      toggleBtn.focus();
+    }
+  });
+}
+
+function inisialisasiMenuMobile() {
+  const btnHamburger = document.getElementById("btnHamburgerMobile");
+  const btnSearchToggle = document.getElementById("btnSearchToggleMobile");
+  const mobilePanel = document.getElementById("nexusMobileMenu");
+
+  if (!mobilePanel) return;
+
+  const iconBars = btnHamburger ? btnHamburger.querySelector(".hamburger-icon-bars") : null;
+  const iconClose = btnHamburger ? btnHamburger.querySelector(".hamburger-icon-close") : null;
+
+  function tutupMobilePanel() {
+    mobilePanel.classList.remove("is-open");
+    if (btnHamburger) {
+      btnHamburger.setAttribute("aria-expanded", "false");
+      btnHamburger.setAttribute("aria-label", "Buka menu navigasi");
+    }
+    if (btnSearchToggle) {
+      btnSearchToggle.setAttribute("aria-expanded", "false");
+    }
+    if (iconBars) iconBars.classList.remove("d-none");
+    if (iconClose) iconClose.classList.add("d-none");
+  }
+
+  function bukaMobilePanel(fokusSearch = false) {
+    mobilePanel.classList.add("is-open");
+    if (btnHamburger) {
+      btnHamburger.setAttribute("aria-expanded", "true");
+      btnHamburger.setAttribute("aria-label", "Tutup menu navigasi");
+    }
+    if (btnSearchToggle) {
+      btnSearchToggle.setAttribute("aria-expanded", "true");
+    }
+    if (iconBars) iconBars.classList.add("d-none");
+    if (iconClose) iconClose.classList.remove("d-none");
+
+    if (fokusSearch) {
+      const inputMobile = document.getElementById("navInputCariMobile");
+      if (inputMobile) {
+        setTimeout(function () {
+          inputMobile.focus();
+        }, 100);
+      }
+    }
+  }
+
+  if (btnHamburger) {
+    btnHamburger.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (mobilePanel.classList.contains("is-open")) {
+        tutupMobilePanel();
+      } else {
+        bukaMobilePanel(false);
+      }
+    });
+  }
+
+  if (btnSearchToggle) {
+    btnSearchToggle.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (mobilePanel.classList.contains("is-open")) {
+        const inputMobile = document.getElementById("navInputCariMobile");
+        if (inputMobile) inputMobile.focus();
+      } else {
+        bukaMobilePanel(true);
+      }
+    });
+  }
+
+  const mobileLinks = mobilePanel.querySelectorAll(".nexus-mobile-link");
+  for (let i = 0; i < mobileLinks.length; i++) {
+    mobileLinks[i].addEventListener("click", function () {
+      tutupMobilePanel();
+    });
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && mobilePanel.classList.contains("is-open")) {
+      tutupMobilePanel();
+      if (btnHamburger) btnHamburger.focus();
+    }
+  });
+}
+
 function inisialisasiPencarianNavbar() {
   const formNavCari = document.getElementById("formNavCari");
-  if (!formNavCari) return;
+  const formNavCariMobile = document.getElementById("formNavCariMobile");
 
-  formNavCari.addEventListener("submit", function (e) {
-    e.preventDefault();
-    const input = document.getElementById("navInputCari");
-    const kata = input ? input.value.trim() : "";
+  function tanganiProsesCari(inputEl) {
+    const kata = inputEl ? inputEl.value.trim() : "";
     window.location.href = "produk.html?cari=" + encodeURIComponent(kata);
-  });
+  }
+
+  if (formNavCari) {
+    formNavCari.addEventListener("submit", function (e) {
+      e.preventDefault();
+      tanganiProsesCari(document.getElementById("navInputCari"));
+    });
+  }
+
+  if (formNavCariMobile) {
+    formNavCariMobile.addEventListener("submit", function (e) {
+      e.preventDefault();
+      tanganiProsesCari(document.getElementById("navInputCariMobile"));
+    });
+  }
+}
+
+function inisialisasiHeaderScroll() {
+  const headerEl = document.getElementById("header");
+  if (!headerEl) return;
+
+  function updateScroll() {
+    if (window.scrollY > 10) {
+      headerEl.classList.add("is-scrolled");
+    } else {
+      headerEl.classList.remove("is-scrolled");
+    }
+  }
+
+  window.addEventListener("scroll", updateScroll, { passive: true });
+  updateScroll();
 }
 
 if (typeof document !== "undefined") {
   document.addEventListener("DOMContentLoaded", function () {
     perbaruiBadgeKeranjang();
+    setMenuNavAktif();
+    inisialisasiDropdownKategori();
+    inisialisasiMenuMobile();
     inisialisasiPencarianNavbar();
+    inisialisasiHeaderScroll();
     renderHalamanBeranda();
     inisialisasiHalamanProduk();
     renderHalamanKeranjang();
